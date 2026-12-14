@@ -58,7 +58,7 @@ export class RegisterComponent {
   onSubmit() {
     if (this.registerForm.valid) {
       const { email, password } = this.registerForm.value;
-      const newUser = { id: 0, email, password, role: 'user' };
+      const newUser = { id: 0, email, password, role: 'USER' };
 
       this.authService.register(newUser)
       .then(() => this.router.navigate(['/login']))
