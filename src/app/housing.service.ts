@@ -6,13 +6,16 @@ import { HousingLocation } from './housing-location';
 })
 export class HousingService {
 
-  url = 'http://localhost:8080/locations'
+  url = 'http://localhost:8080/location'
 
   constructor() { }
 
   async getAllHousingLocations(): Promise<HousingLocation[]> {
     const data = await fetch(this.url);
-    return data.json() ?? [];
+    if (!data.ok) {
+      throw new Error('Failed to retrieve housing locations');
+    }
+    return await data.json();
   }
 
   async getHousingLocationById(id: number): Promise<HousingLocation | undefined> {

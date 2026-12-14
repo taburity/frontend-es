@@ -21,7 +21,7 @@ const routeConfig: Routes = [
     },
     { 
         path: 'details/:id', component: DetailsComponent, canActivate: [authGuard], title: 'Details Page',
-        data: { role: 'user' }
+        data: { role: 'USER' }
     },
     {
         path: 'unauthorized', component: UnauthorizedComponent, title: 'Unauthorized'
